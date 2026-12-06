@@ -170,7 +170,7 @@ public final class HibernatePBEEncryptorRegistry {
     // HibernatePBEStringEncryptor.setRegisteredName.
     synchronized void registerHibernatePBEStringEncryptor(final String tenantId,
         final HibernatePBEStringEncryptor hibernateEncryptor) {
-        multiStringEncryptors.getOrDefault(tenantId, new HashMap<>()).put(
+        multiStringEncryptors.computeIfAbsent(tenantId, key -> new HashMap<>()).put(
             hibernateEncryptor.getRegisteredName(),
             hibernateEncryptor);
     }
@@ -259,7 +259,7 @@ public final class HibernatePBEEncryptorRegistry {
     // HibernatePBEBigIntegerEncryptor.setRegisteredName.
     synchronized void registerHibernatePBEBigIntegerEncryptor(final String tenantId,
         final HibernatePBEBigIntegerEncryptor hibernateEncryptor) {
-        multiBigIntegerEncryptors.getOrDefault(tenantId, new HashMap<>()).put(
+        multiBigIntegerEncryptors.computeIfAbsent(tenantId, key -> new HashMap<>()).put(
             hibernateEncryptor.getRegisteredName(),
             hibernateEncryptor);
     }
@@ -348,7 +348,7 @@ public final class HibernatePBEEncryptorRegistry {
     // HibernatePBEBigDecimalEncryptor.setRegisteredName.
     synchronized void registerHibernatePBEBigDecimalEncryptor(final String tenantId,
         final HibernatePBEBigDecimalEncryptor hibernateEncryptor) {
-        multiBigDecimalEncryptors.getOrDefault(tenantId, new HashMap<>()).put(
+        multiBigDecimalEncryptors.computeIfAbsent(tenantId, key -> new HashMap<>()).put(
                 hibernateEncryptor.getRegisteredName(),
                 hibernateEncryptor);
     }
@@ -437,7 +437,7 @@ public final class HibernatePBEEncryptorRegistry {
     // HibernatePBEByteEncryptor.setRegisteredName.
     synchronized void registerHibernatePBEByteEncryptor(final String tenantId,
         final HibernatePBEByteEncryptor hibernateEncryptor) {
-        multiByteEncryptors.getOrDefault(tenantId, new HashMap<>()).put(
+        multiByteEncryptors.computeIfAbsent(tenantId, key -> new HashMap<>()).put(
             hibernateEncryptor.getRegisteredName(),
             hibernateEncryptor);
     }
